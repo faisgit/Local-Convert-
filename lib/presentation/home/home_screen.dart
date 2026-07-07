@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:local_convert/core/routes/route_name.dart';
-import 'package:local_convert/presentation/widgets/bouncy_button.dart';
+import 'package:convertix/core/routes/route_name.dart';
+import 'package:convertix/presentation/widgets/bouncy_button.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -230,6 +230,11 @@ class _HomeScreenState extends State<HomeScreen> {
           'icon': Icons.picture_as_pdf_outlined,
         },
         {
+          'title': 'Images to PDF',
+          'subtitle': 'Convert pictures',
+          'icon': Icons.image_outlined,
+        },
+        {
           'title': 'Files to ZIP',
           'subtitle': 'Compress files',
           'icon': Icons.archive_outlined,
@@ -331,6 +336,10 @@ class _HomeScreenState extends State<HomeScreen> {
 
           if (tool['title'] == 'PDF to JPG') {
             context.pushNamed(RouteName.pdfToJpg);
+            return;
+          }
+          if (tool['title'] == 'Images to PDF') {
+            context.pushNamed(RouteName.imagesToPdf);
             return;
           } else {
             ScaffoldMessenger.of(context).showSnackBar(

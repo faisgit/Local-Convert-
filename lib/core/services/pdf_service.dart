@@ -1,7 +1,8 @@
 import 'dart:io';
+import 'package:convertix/core/services/pdf/pdf.dart';
 import 'package:flutter/services.dart';
 import 'package:image/image.dart' as img_tools;
-import 'package:local_convert/core/services/pdf/pdf.dart';
+
 import 'package:path_provider/path_provider.dart';
 import 'package:pdfx/pdfx.dart';
 

@@ -3,11 +3,11 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
-import 'package:local_convert/core/services/file_services.dart';
-import 'package:local_convert/core/services/zip_service.dart';
-import 'package:local_convert/core/services/file_saver/file_saver.dart';
-import 'package:local_convert/provider/history_provider.dart';
-import 'package:local_convert/presentation/widgets/bouncy_button.dart';
+import 'package:convertix/core/services/file_services.dart';
+import 'package:convertix/core/services/zip_service.dart';
+import 'package:convertix/core/services/file_saver/file_saver.dart';
+import 'package:convertix/provider/history_provider.dart';
+import 'package:convertix/presentation/widgets/bouncy_button.dart';
 
 class ZipConverterScreen extends StatefulWidget {
   const ZipConverterScreen({super.key});

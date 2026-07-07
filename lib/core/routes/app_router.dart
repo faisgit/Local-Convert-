@@ -1,11 +1,14 @@
+import 'package:convertix/presentation/home/navigation_holder.dart';
 import 'package:go_router/go_router.dart';
-import 'package:local_convert/core/routes/route_name.dart';
-import 'package:local_convert/core/routes/route_path.dart';
-import 'package:local_convert/presentation/history/history_screen.dart';
-import 'package:local_convert/presentation/home/home_screen.dart';
-import 'package:local_convert/presentation/home/navigation_holder.dart';
-import 'package:local_convert/presentation/zip_converter/zip_converter_screen.dart';
-import 'package:local_convert/presentation/pdf_to_jpg/pdf_to_jpg_screen.dart';
+import 'package:convertix/core/routes/route_name.dart';
+import 'package:convertix/core/routes/route_path.dart';
+import 'package:convertix/presentation/history/history_screen.dart';
+import 'package:convertix/presentation/home/home_screen.dart';
+import 'package:convertix/presentation/home/navigation_holder.dart';
+import 'package:convertix/presentation/zip_converter/zip_converter_screen.dart';
+import 'package:convertix/presentation/pdf_to_jpg/pdf_to_jpg_screen.dart';
+import 'package:convertix/presentation/images_to_pdf/images_to_pdf_screen.dart';
+import 'package:convertix/presentation/settings/settings_screen.dart';
 
 class AppRouter {
   AppRouter._();
@@ -39,11 +42,16 @@ class AppRouter {
         path: RoutePath.pdfToJpg, 
         builder: (context, state) => const PdfToJpgScreen()
       ),
-      // GoRoute(
-      //   name: RouteName.settings,
-      //   path: RoutePath.settings, 
-      //   builder: (context, state) =>  SettingsScreen()
-      // ),
+      GoRoute(
+        name: RouteName.imagesToPdf,
+        path: RoutePath.imagesToPdf,
+        builder: (context, state) => const ImagesToPdfScreen()
+      ),
+      GoRoute(
+        name: RouteName.settings,
+        path: RoutePath.settings, 
+        builder: (context, state) => const SettingsScreen()
+      ),
     ]
   );
 

@@ -1,4 +1,4 @@
-package com.example.local_convert
+package com.convertix.app
 
 import io.flutter.embedding.android.FlutterActivity
 

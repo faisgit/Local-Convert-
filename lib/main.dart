@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:local_convert/app.dart';
-import 'package:local_convert/core/services/database_service.dart';
-import 'package:local_convert/provider/history_provider.dart';
-import 'package:local_convert/provider/settings_provider.dart';
+import 'package:convertix/app.dart';
+import 'package:convertix/core/services/database_service.dart';
+import 'package:convertix/provider/history_provider.dart';
+import 'package:convertix/provider/settings_provider.dart';
 import 'package:provider/provider.dart';
 
 void main() async {

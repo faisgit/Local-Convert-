@@ -1,4 +1,4 @@
-import 'package:local_convert/core/services/database_service.dart';
+import 'package:convertix/core/services/database_service.dart';
 import 'package:flutter/material.dart';
 
 class SettingsProvider extends ChangeNotifier{

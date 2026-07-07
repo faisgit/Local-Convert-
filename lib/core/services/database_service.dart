@@ -1,5 +1,5 @@
 import 'package:hive_flutter/hive_flutter.dart';
-import 'package:local_convert/models/history_item.dart';
+import 'package:convertix/models/history_item.dart';
 
 class DatabaseService {
   static const String  _historyBoxName = "history_box";

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:local_convert/core/routes/app_router.dart';
-import 'package:local_convert/core/themes/theme.dart';
-import 'package:local_convert/provider/settings_provider.dart';
+import 'package:convertix/core/routes/app_router.dart';
+import 'package:convertix/core/themes/theme.dart';
+import 'package:convertix/provider/settings_provider.dart';
 import 'package:provider/provider.dart';
 
 class App extends StatelessWidget {

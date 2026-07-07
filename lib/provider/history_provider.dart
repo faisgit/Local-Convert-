@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:local_convert/core/services/database_service.dart';
-import 'package:local_convert/models/history_item.dart';
+import 'package:convertix/core/services/database_service.dart';
+import 'package:convertix/models/history_item.dart';
 
 class HistoryProvider extends ChangeNotifier {
   List<HistoryItem>? _items = [];
