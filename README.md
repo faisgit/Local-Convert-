@@ -1,55 +1,50 @@
-# 🔄 Local Convert
+# 🔄 Convertix
 
-A privacy-focused, cross-platform Flutter application built to perform high-performance file format conversions and compression **entirely locally on-device**. Local Convert ensures that your documents, images, and audio/video files never leave your device, guaranteeing absolute security and offline compatibility.
+Convertix is a premium, privacy-first, cross-platform utility application built with Flutter. It enables high-performance file conversions, merging, and compression **entirely locally on-device**. By processing all files locally, Convertix guarantees absolute data privacy, zero server dependency, and complete offline functionality.
 
 ---
 
-## ✨ Features
+## ✨ Key Features
 
-### 📄 Document Utilities
+### 📄 Document Suite
 *   **PDF to JPG Converter**: Convert multipage PDF documents into high-quality JPEG images locally.
-    *   Interactive page rendering using high-resolution layout capture.
-    *   Option to download/save individual page images or package all converted pages into a `.zip` archive.
-*   **Files to ZIP Compiler**: Select any set of files (documents, media, or archives) and pack them into a compressed `.zip` archive.
-*   **PDF Merger**: High-performance local merging of multiple PDF files into a single document via page template drawing.
-*   *Under Development*: Text to PDF converter, PDF splitter.
+    *   Interactive page rendering with high-resolution layout preview.
+    *   Save individual page images or package all converted pages into a `.zip` archive.
+*   **Files to ZIP Compiler**: Select any set of files (documents, images, or media) and pack them into a compressed `.zip` archive.
+*   **PDF Merger**: Merge multiple PDF files into a single document using high-performance local page drawing.
 
-### 🖼️ Image Utilities *(UI Configured)*
-*   *Planned/In Development*: PNG to JPG formatting, Image compression, Crop Studio (aspect ratio adjustments), and Image resizing.
+### 🖼️ Image Suite (In Progress)
+*   PNG to JPG conversion, local image compression, crop studio, and interactive resizing.
 
-### 🎵 Audio & 🎥 Video Utilities *(UI Configured)*
-*   *Planned/In Development*: Audio format converters (e.g. MP3 to WAV), Audio trimming, Video conversion (e.g. MP4 to MKV), Audio extraction, and Video compression.
+### 🎵 Audio & Video Suite (In Progress)
+*   Audio format conversion (e.g., MP3 to WAV), audio trimming, video conversion (e.g., MP4 to MKV), and audio extraction.
 
-### 📜 Conversion History
-*   Automatic logging of all successfully completed operations.
-*   Logs item metadata including **File Name**, **File Type**, **Save Location**, **Timestamp**, **Action Taken**, and **File Size**.
-*   Interactive history management allows searching, filtering, and clearing history logs.
-
-### 🌓 Premium Themes & Settings
-*   Equipped with a sleek, minimalist pastel design system.
-*   Includes a fully tailored Light Mode and a gorgeous, premium dark mode with local persistence.
+### 📜 Local Conversion History
+*   Fully offline log of all completed conversion tasks.
+*   Keeps track of file name, file type, save path, file size, operation timestamp, and action taken.
+*   Built-in search and filter capability to quickly locate past actions.
 
 ---
 
 ## 🛠️ Technology Stack & Dependencies
 
-The project relies on a modern, robust, and clean library stack:
+Convertix is powered by a modern, robust, and clean Flutter package stack:
 
-| Category | Package | Purpose |
+| Category | Library | Purpose |
 | :--- | :--- | :--- |
-| **State Management** | `provider` | Decoupled state and business logic management |
+| **State Management** | `provider` | Decoupled state propagation and business logic |
 | **Routing** | `go_router` | Declarative, URL-aware navigation routing |
-| **Database** | `hive` & `hive_flutter` | Lightweight, ultra-fast local key-value store for history & settings |
+| **Local Database** | `hive` & `hive_flutter` | Lightweight, ultra-fast local key-value store for configuration and logs |
 | **PDF Rendering** | `pdfx` | Multipage local PDF rendering and page image generation |
-| **PDF Creation** | `syncfusion_flutter_pdf` & `pdf` | High-quality local PDF building, template drawing, and merging |
-| **Utilities** | `archive` | Native Dart archive compression and extraction |
+| **PDF Creation** | `syncfusion_flutter_pdf` & `pdf` | High-quality local PDF building and merging |
+| **Compression** | `archive` | Native Dart archive compression and extraction |
 | **File Handling** | `file_picker` | Interactive native file picking and selection |
 
 ---
 
-## 📁 Architecture & File Layout
+## 📁 Architecture & File Structure
 
-Local Convert follows a structured, modular design pattern to separate concerns:
+Convertix follows a modular design pattern to cleanly separate core services from the presentation layer:
 
 ```mermaid
 graph TD
@@ -66,28 +61,19 @@ graph TD
 ```
 
 ### Main Directories
-*   **[`lib/core/`](file:///c:/Users/Faisal%20Ansari/Desktop/local_convert/lib/core/)**: Base services, routing, and configurations.
-    *   **[`routes/`](file:///c:/Users/Faisal%20Ansari/Desktop/local_convert/lib/core/routes/)**: Declares [AppRouter](file:///c:/Users/Faisal%20Ansari/Desktop/local_convert/lib/core/routes/app_router.dart) and route path definitions.
+*   **[`lib/core/`](file:///c:/Users/Faisal%20Ansari/Desktop/local_convert/lib/core/)**: Base services, routing, themes, and configurations.
+    *   **[`routes/`](file:///c:/Users/Faisal%20Ansari/Desktop/local_convert/lib/core/routes/)**: Declares `AppRouter` and route path definitions.
     *   **[`services/`](file:///c:/Users/Faisal%20Ansari/Desktop/local_convert/lib/core/services/)**: Encapsulates file operations, local database queries, and pdf/zip helper APIs.
-        *   [PdfService](file:///c:/Users/Faisal%20Ansari/Desktop/local_convert/lib/core/services/pdf_service.dart) & [pdf.dart](file:///c:/Users/Faisal%20Ansari/Desktop/local_convert/lib/core/services/pdf/pdf.dart): Handles image-to-pdf, pdf-to-jpg rendering, and pdf merging.
-        *   [ZipService](file:///c:/Users/Faisal%20Ansari/Desktop/local_convert/lib/core/services/zip_service.dart): Implements the file-to-zip compression encoder.
-        *   [DatabaseService](file:///c:/Users/Faisal%20Ansari/Desktop/local_convert/lib/core/services/database_service.dart): Drives local storage capabilities via Hive boxes.
-        *   [FileSaver](file:///c:/Users/Faisal%20Ansari/Desktop/local_convert/lib/core/services/file_saver/): Facilitates cross-platform file downloads and native storage management.
-    *   **[`themes/`](file:///c:/Users/Faisal%20Ansari/Desktop/local_convert/lib/core/themes/)**: Declarative color schemes for [AppTheme](file:///c:/Users/Faisal%20Ansari/Desktop/local_convert/lib/core/themes/theme.dart) (including premium dark theme).
-*   **[`lib/models/`](file:///c:/Users/Faisal%20Ansari/Desktop/local_convert/lib/models/)**: Contains [HistoryItem](file:///c:/Users/Faisal%20Ansari/Desktop/local_convert/lib/models/history_item.dart) model with generated type adapters.
+*   **[`lib/models/`](file:///c:/Users/Faisal%20Ansari/Desktop/local_convert/lib/models/)**: Contains data models (e.g. `HistoryItem`) and database adapters.
 *   **[`lib/provider/`](file:///c:/Users/Faisal%20Ansari/Desktop/local_convert/lib/provider/)**: Houses state providers like `HistoryProvider` and `SettingsProvider`.
 *   **[`lib/presentation/`](file:///c:/Users/Faisal%20Ansari/Desktop/local_convert/lib/presentation/)**: Presentation screens and reusable UI widgets.
-    *   [HomeScreen](file:///c:/Users/Faisal%20Ansari/Desktop/local_convert/lib/presentation/home/home_screen.dart): Lists available conversion categories (Document, Image, Audio, Video) and acts as the entry page.
-    *   [HistoryScreen](file:///c:/Users/Faisal%20Ansari/Desktop/local_convert/lib/presentation/history/history_screen.dart): Displays details of past local conversions.
-    *   [PdfToJpgScreen](file:///c:/Users/Faisal%20Ansari/Desktop/local_convert/lib/presentation/pdf_to_jpg/pdf_to_jpg_screen.dart): Interactive panel for selecting and rendering PDF pages.
-    *   [ZipConverterScreen](file:///c:/Users/Faisal%20Ansari/Desktop/local_convert/lib/presentation/zip_converter/zip_converter_screen.dart): Interface for custom file compression.
 
 ---
 
 ## 🚀 Running Locally
 
 ### 1. Prerequisites
-Ensure you have the latest **Flutter SDK** installed and configured on your machine. You can verify this by running:
+Ensure you have the Flutter SDK installed on your system. Verify your installation by running:
 ```bash
 flutter doctor
 ```
@@ -99,13 +85,14 @@ flutter pub get
 ```
 
 ### 3. Run Code Generator
-The project uses `hive_generator` to generate database adapter code. Build the generated files using:
+The project uses `hive_generator` for database adapter generation. Run the build runner command:
 ```bash
 dart run build_runner build --delete-conflicting-outputs
 ```
 
 ### 4. Run the Project
-To launch the application on an emulator, simulator, or connected device:
+Launch the application on an emulator, simulator, or connected device:
 ```bash
 flutter run
 ```
+

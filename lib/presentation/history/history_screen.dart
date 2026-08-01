@@ -236,7 +236,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
                 physics: const BouncingScrollPhysics(),
                 child: Consumer<HistoryProvider>(
                   builder: (context, provider, _) {
-                    final filters = ['All', 'ZIP Compression', 'PDF to JPG'];
+                    final filters = ['All', 'ZIP Compression', 'PDF to JPG (ZIP)', 'Images to PDF'];
                     return Row(
                       children: filters.map((filter) {
                         final isSelected = provider.selectedFilter == filter;

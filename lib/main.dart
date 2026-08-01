@@ -15,7 +15,6 @@ void main() async {
         ChangeNotifierProvider(create: (_) => HistoryProvider()),
       ],
       child: const App(),
-    )
+    ),
   );
 }
-

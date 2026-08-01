@@ -56,15 +56,15 @@ class _HomeScreenState extends State<HomeScreen> {
 
     // Define colors matching the Minimalist & Soft Pastel aesthetic
     final scaffoldBg = isDark
-        ? const Color(0xFF121212)
+        ? const Color(0xFF0F111A)
         : const Color(0xFFF9F9FB);
-    final cardBg = isDark ? const Color(0xFF1E1E1E) : Colors.white;
+    final cardBg = isDark ? const Color(0xFF161925) : Colors.white;
     final primaryTextColor = isDark ? Colors.white : const Color(0xFF1C1C1E);
     final secondaryTextColor = isDark
         ? const Color(0xFF8E8E93)
         : const Color(0xFF8E8E93);
     final borderCol = isDark
-        ? const Color(0xFF2C2C2E)
+        ? Colors.white.withValues(alpha: 0.06)
         : const Color(0xFFE5E5EA);
 
     return Scaffold(
@@ -81,7 +81,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    'Local Convert',
+                    'Convertix',
                     style: TextStyle(
                       fontSize: 26,
                       fontWeight: FontWeight.w700,

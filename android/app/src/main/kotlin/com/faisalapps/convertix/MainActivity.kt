@@ -1,4 +1,4 @@
-package com.convertix.app
+package com.faisalapps.convertix
 
 import io.flutter.embedding.android.FlutterActivity
 

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:convertix/provider/settings_provider.dart';
 import 'package:convertix/provider/history_provider.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -137,6 +138,22 @@ class SettingsScreen extends StatelessWidget {
                     value: '100% Offline & Private',
                     isDark: isDark,
                   ),
+                  const Divider(height: 24),
+                  _buildAboutRow(
+                    context,
+                    label: 'Privacy Policy',
+                    value: 'View Policy',
+                    isDark: isDark,
+                    onTap: () => _launchPrivacyPolicy(context),
+                  ),
+                  const Divider(height: 24),
+                  _buildAboutRow(
+                    context,
+                    label: 'Terms of Service',
+                    value: 'View Terms',
+                    isDark: isDark,
+                    onTap: () => _launchTermsOfService(context),
+                  ),
                 ],
               ),
             ),
@@ -166,11 +183,12 @@ class SettingsScreen extends StatelessWidget {
     required String label,
     required String value,
     required bool isDark,
+    VoidCallback? onTap,
   }) {
     final primaryTextColor = isDark ? Colors.white : Colors.black87;
     final secondaryTextColor = isDark ? Colors.white60 : Colors.black54;
 
-    return Row(
+    final content = Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Text(
@@ -180,15 +198,90 @@ class SettingsScreen extends StatelessWidget {
             fontWeight: FontWeight.w500,
           ),
         ),
-        Text(
-          value,
-          style: TextStyle(
-            color: primaryTextColor,
-            fontWeight: FontWeight.bold,
-          ),
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              value,
+              style: TextStyle(
+                color: onTap != null ? Theme.of(context).colorScheme.primary : primaryTextColor,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            if (onTap != null) ...[
+              const SizedBox(width: 4),
+              Icon(
+                Icons.open_in_new,
+                size: 14,
+                color: Theme.of(context).colorScheme.primary,
+              ),
+            ],
+          ],
         ),
       ],
     );
+
+    if (onTap != null) {
+      return InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(8),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 4.0),
+          child: content,
+        ),
+      );
+    }
+    return content;
+  }
+
+  Future<void> _launchPrivacyPolicy(BuildContext context) async {
+    final Uri url = Uri.parse('https://bytevoratech.vercel.app/convertix/privacy-policy');
+    try {
+      if (!await launchUrl(url, mode: LaunchMode.externalApplication)) {
+        if (context.mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text('Could not open the privacy policy link.'),
+              backgroundColor: Colors.redAccent,
+            ),
+          );
+        }
+      }
+    } catch (e) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('Error opening link: $e'),
+            backgroundColor: Colors.redAccent,
+          ),
+        );
+      }
+    }
+  }
+
+  Future<void> _launchTermsOfService(BuildContext context) async {
+    final Uri url = Uri.parse('https://bytevoratech.vercel.app/convertix/terms-of-service');
+    try {
+      if (!await launchUrl(url, mode: LaunchMode.externalApplication)) {
+        if (context.mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text('Could not open the terms of service link.'),
+              backgroundColor: Colors.redAccent,
+            ),
+          );
+        }
+      }
+    } catch (e) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('Error opening link: $e'),
+            backgroundColor: Colors.redAccent,
+          ),
+        );
+      }
+    }
   }
 
   void _showClearHistoryDialog(BuildContext context) {
