@@ -327,6 +327,86 @@ class _HomeScreenState extends State<HomeScreen> {
     }
 
     return tools.map((tool) {
+      final bool isEnabled = tool['title'] == 'Files to ZIP' ||
+          tool['title'] == 'PDF to JPG' ||
+          tool['title'] == 'Images to PDF';
+
+      Widget cardContent = Container(
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: isEnabled ? cardBg : cardBg.withOpacity(0.6),
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(
+            color: isEnabled ? borderCol : borderCol.withOpacity(0.5),
+            width: 1,
+          ),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          spacing: 10,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(8),
+                  decoration: BoxDecoration(
+                    color: isDark
+                        ? activeColor.withOpacity(isEnabled ? 0.12 : 0.05)
+                        : activeBg.withOpacity(isEnabled ? 1.0 : 0.5),
+                    shape: BoxShape.rectangle,
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: Icon(
+                    tool['icon'] as IconData,
+                    color: isEnabled ? activeColor : activeColor.withOpacity(0.4),
+                    size: 24,
+                  ),
+                ),
+                Icon(
+                  isEnabled ? Icons.arrow_forward_rounded : Icons.lock_outline,
+                  size: 18,
+                  color: isEnabled
+                      ? secondaryTextColor.withOpacity(0.5)
+                      : secondaryTextColor.withOpacity(0.3),
+                ),
+              ],
+            ),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  tool['title'] as String,
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
+                    color: isEnabled ? primaryTextColor : primaryTextColor.withOpacity(0.4),
+                  ),
+                ),
+                const SizedBox(height: 3),
+                Text(
+                  isEnabled ? (tool['subtitle'] as String) : 'Coming Soon',
+                  style: TextStyle(
+                    fontSize: 11,
+                    color: isEnabled ? secondaryTextColor : secondaryTextColor.withOpacity(0.4),
+                    fontWeight: FontWeight.w400,
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+      );
+
+      if (!isEnabled) {
+        return IgnorePointer(
+          child: Opacity(
+            opacity: 0.5,
+            child: cardContent,
+          ),
+        );
+      }
+
       return BouncyButton(
         onTap: () async {
           if (tool['title'] == 'Files to ZIP') {
@@ -341,71 +421,9 @@ class _HomeScreenState extends State<HomeScreen> {
           if (tool['title'] == 'Images to PDF') {
             context.pushNamed(RouteName.imagesToPdf);
             return;
-          } else {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text('${tool['title']} is under development')),
-            );
           }
         },
-        child: Container(
-          padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
-            color: cardBg,
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: borderCol, width: 1),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            spacing: 10,
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Container(
-                    padding: const EdgeInsets.all(8),
-                    decoration: BoxDecoration(
-                      color: isDark ? activeColor.withOpacity(0.12) : activeBg,
-                      shape: BoxShape.rectangle,
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                    child: Icon(
-                      tool['icon'] as IconData,
-                      color: activeColor,
-                      size: 24,
-                    ),
-                  ),
-                  Icon(
-                    Icons.arrow_forward_rounded,
-                    size: 18,
-                    color: secondaryTextColor.withOpacity(0.5),
-                  ),
-                ],
-              ),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    tool['title'] as String,
-                    style: TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
-                      color: primaryTextColor,
-                    ),
-                  ),
-                  const SizedBox(height: 3),
-                  Text(
-                    tool['subtitle'] as String,
-                    style: TextStyle(
-                      fontSize: 11,
-                      color: secondaryTextColor,
-                      fontWeight: FontWeight.w400,
-                    ),
-                  ),
-                ],
-              ),
-            ],
-          ),
-        ),
+        child: cardContent,
       );
     }).toList();
   }
