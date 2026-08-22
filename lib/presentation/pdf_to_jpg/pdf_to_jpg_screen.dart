@@ -186,11 +186,16 @@ class _PdfToJpgScreenState extends State<PdfToJpgScreen> {
           ),
         ),
         leading: IconButton(
-          icon: Icon(Icons.arrow_back_ios_new, color: isDark ? Colors.white : Colors.black87),
+          icon: Icon(
+            Icons.arrow_back_ios_new,
+            size: 20,
+            color: isDark ? Colors.white : Colors.black87,
+          ),
           onPressed: () => context.pop(),
         ),
         elevation: 0,
         backgroundColor: Colors.transparent,
+        centerTitle: false,
       ),
       body: SafeArea(
         child: SingleChildScrollView(

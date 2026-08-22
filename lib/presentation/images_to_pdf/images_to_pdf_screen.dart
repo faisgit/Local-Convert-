@@ -177,7 +177,7 @@ class _ImagesToPdfScreenState extends State<ImagesToPdfScreen> {
           onPressed: () => context.pop(),
         ),
         elevation: 0,
-        backgroundColor: Colors.white,
+        backgroundColor: Colors.transparent,
         centerTitle: false,
       ),
       body: SafeArea(
